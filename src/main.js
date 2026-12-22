@@ -166,7 +166,7 @@ const root = document.documentElement;
       form.reset(); $$('.field', form).forEach(f => f.classList.remove('invalid'));
       status.className = 'status ok';
       track('form', v('service') || 'unknown');
-      status.textContent = 'Request sent. We will contact you to agree on your day. Your deposit and the agreed day set your appointment.';
+      status.textContent = 'Request sent. We will contact you to agree on your day.';
     } catch {
       status.className = 'status bad';
       const alt = [config.phone && `call ${config.phone}`, config.email && `email ${config.email}`].filter(Boolean).join(' or ');

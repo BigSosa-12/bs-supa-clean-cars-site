@@ -7,7 +7,7 @@ const cfg = JSON.parse(fs.readFileSync('./site.config.json', 'utf8'));
 const siteUrl = (process.env.SITE_URL || cfg.siteUrl || '').replace(/\/$/, '');
 const NAME = "B's Supa Clean Cars LLC";
 const DESC =
-  "Mobile interior car and SUV detailing in Battle Creek, Michigan and the surrounding 30-mile area. Clear prices, Stripe-secured deposits, and request-a-time booking. Open daily 9:30 am to 9 pm.";
+  "Mobile interior car and SUV detailing in Battle Creek, Michigan and the surrounding 30-mile area. Clear prices, text-to-book appointments, and request-a-time booking. Open daily 9:30 am to 9 pm.";
 
 const offers = [
   ['Standard Service', 150], ['Deep Clean Package', 185], ['Supa Clean Package', 225],

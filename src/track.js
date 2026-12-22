@@ -29,10 +29,10 @@ if (EP && !skip) {
     const a = e.target.closest && e.target.closest('a');
     if (!a) return;
     const h = a.getAttribute('href') || '';
-    if (/^tel:/i.test(h)) track('call', place(a));
+    if (a.dataset.book) track('pay', (a.closest('.price-card') || {}).id || 'unknown'); // "Book this service" text-to-book tap (stored as the conversion event)
+    else if (/^tel:/i.test(h)) track('call', place(a));
     else if (/^sms:/i.test(h)) track('text', place(a));
     else if (/^mailto:/i.test(h)) track('email', place(a));
-    else if (/buy\.stripe\.com/i.test(h)) track('pay', (a.closest('.price-card') || {}).id || 'unknown');
     else if (/maps\.app\.goo\.gl|google\.com\/maps/i.test(h)) track('google', place(a));
     else if (/facebook\.com/i.test(h)) track('facebook', place(a));
     else if (a.dataset.service) track('request', a.dataset.service);

@@ -37,7 +37,7 @@ const ACTION = {
   call: (p) => 'Tapped Call (' + (PLACE[p] || p || 'page') + ')',
   text: (p) => 'Tapped Text (' + (PLACE[p] || p || 'page') + ')',
   email: () => 'Tapped Email',
-  pay: (p) => 'Clicked Pay deposit: ' + (PKG[p] || p || 'unknown'),
+  pay: (p) => 'Tapped Book this service: ' + (PKG[p] || p || 'unknown'),
   request: (p) => 'Clicked ' + (p && p.startsWith('book') ? 'Book now' : 'Request: ' + (SERVICE[p] || p)),
   form: (p) => 'Sent request form: ' + (SERVICE[p] || p),
   google: () => 'Opened Google profile',
@@ -190,32 +190,32 @@ function render() {
   setFoot();
 
   const visits = h('div', { class: 'chart' }), trend = h('div', { class: 'chart' }), pk = h('div'), hrs = h('div', { class: 'chart' }), src = h('div');
-  const legend = h('div', { class: 'legend' }, [['call', 'Call taps'], ['text', 'Text taps'], ['pay', 'Deposit clicks']].map(([k, n]) => h('span', null, h('i', { style: 'background:' + COLORS[k] }), n)));
-  const recent = data.recent.length ? h('div', { class: 'tablewrap', tabindex: '0', role: 'region', 'aria-label': 'Latest actions' }, h('table', null, h('thead', null, h('tr', null, h('th', { text: 'When' }), h('th', { text: 'Action' }))), h('tbody', null, data.recent.map((r) => h('tr', null, h('td', { text: when(r.ts) }), h('td', { text: (ACTION[r.t] || (() => r.t))(r.p) })))))) : h('p', { class: 'empty', text: 'No call, text or deposit taps yet.' });
+  const legend = h('div', { class: 'legend' }, [['call', 'Call taps'], ['text', 'Text taps'], ['pay', 'Book taps']].map(([k, n]) => h('span', null, h('i', { style: 'background:' + COLORS[k] }), n)));
+  const recent = data.recent.length ? h('div', { class: 'tablewrap', tabindex: '0', role: 'region', 'aria-label': 'Latest actions' }, h('table', null, h('thead', null, h('tr', null, h('th', { text: 'When' }), h('th', { text: 'Action' }))), h('tbody', null, data.recent.map((r) => h('tr', null, h('td', { text: when(r.ts) }), h('td', { text: (ACTION[r.t] || (() => r.t))(r.p) })))))) : h('p', { class: 'empty', text: 'No call, text or book taps yet.' });
   const tbl = h('div', { class: 'tablewrap', tabindex: '0', role: 'region', 'aria-label': 'Daily numbers' }, h('table', null,
-    h('thead', null, h('tr', null, ['Day', 'Visitors', 'Calls', 'Texts', 'Deposit clicks', 'Book/quote', 'Requests sent'].map((x, i) => h('th', { class: i ? 'num' : '', text: x })))),
+    h('thead', null, h('tr', null, ['Day', 'Visitors', 'Calls', 'Texts', 'Book taps', 'Book/quote', 'Requests sent'].map((x, i) => h('th', { class: i ? 'num' : '', text: x })))),
     h('tbody', null, data.days.map((d, i) => [i, d]).reverse().map(([i, d]) => h('tr', null, h('td', { text: dayLabel(d) }), [data.series.visitors[i], data.series.call[i], data.series.text[i], data.series.pay[i], data.series.request[i], data.series.form[i]].map((v) => h('td', { class: 'num', text: nf.format(v) })))))));
 
   const mk1 = (label, key, color) => { const mx = nextStep(t[key]); return meter({ label, value: t[key], max: mx, valueText: nf.format(t[key]), maxText: nf.format(mx), color, sub: delta(t[key], p[key]) }); };
   const metersEl = h('div', { class: 'meters' },
     mk1('Visitors', 'visitors', 'var(--silver)'), mk1('Call taps', 'call', 'var(--s1)'), mk1('Text taps', 'text', 'var(--s2)'),
-    mk1('Deposit clicks', 'pay', 'var(--s3)'), mk1('Book / quote clicks', 'request', 'var(--silver)'), mk1('Requests sent', 'form', 'var(--silver)'),
-    meter({ label: 'Visitors who clicked Pay', value: Number(rate), max: 100, valueText: rate + '%', maxText: '100%', color: 'var(--s3)', sub: nf.format(t.payers) + ' of ' + nf.format(t.visitors) + ' visitors (counted per day)' }));
+    mk1('Book taps', 'pay', 'var(--s3)'), mk1('Book / quote clicks', 'request', 'var(--silver)'), mk1('Requests sent', 'form', 'var(--silver)'),
+    meter({ label: 'Visitors who tapped Book', value: Number(rate), max: 100, valueText: rate + '%', maxText: '100%', color: 'var(--s3)', sub: nf.format(t.payers) + ' of ' + nf.format(t.visitors) + ' visitors (counted per day)' }));
   app.replaceChildren(
     h('div', { class: 'top' }, h('div', null, h('p', { class: 'eyebrow', text: "B's Supa Clean Cars" }), h('h1', { text: 'Website analytics' })), h('div', { class: 'controls' }, range, h('button', { type: 'button', class: 'ghost', text: 'Refresh', onclick: () => load() }))),
-    h('p', { class: 'note' }, h('strong', { text: 'Deposit clicks are conversions: ' }), 'each one is someone tapping a Pay deposit button. Stripe opens in a new tab, so this shows buying intent. Your Stripe dashboard shows which payments were actually completed.'),
+    h('p', { class: 'note' }, h('strong', { text: 'Book taps are conversions: ' }), 'each one is someone tapping a Book this service button, which opens a text to you with their service already written. A tap shows booking intent; the text only reaches you if they press send.'),
     h('section', { class: 'card meters-card' }, h('h2', { text: 'At a glance' }), h('p', { class: 'sub', text: 'Each bar fills toward the next milestone.' }), metersEl),
     h('div', { class: 'grid' },
-      h('section', { class: 'card c12' }, h('h2', { text: 'Calls, texts and deposit clicks per day' }), h('p', { class: 'sub', text: 'Hover or tap the chart to read a day. Arrow keys work too.' }), legend, trend),
+      h('section', { class: 'card c12' }, h('h2', { text: 'Calls, texts and book taps per day' }), h('p', { class: 'sub', text: 'Hover or tap the chart to read a day. Arrow keys work too.' }), legend, trend),
       h('section', { class: 'card c8' }, h('h2', { text: 'Visitors per day' }), h('p', { class: 'sub', text: 'Each person counted once per day. No cookies.' }), visits),
-      h('section', { class: 'card c4' }, h('h2', { text: 'Deposit clicks by package' }), h('p', { class: 'sub', text: 'Which Pay button was tapped' }), pk),
-      h('section', { class: 'card c8' }, h('h2', { text: 'When people take action' }), h('p', { class: 'sub', text: 'Calls, texts, deposit and request taps by hour of day' }), hrs),
+      h('section', { class: 'card c4' }, h('h2', { text: 'Book taps by package' }), h('p', { class: 'sub', text: 'Which package Book button was tapped' }), pk),
+      h('section', { class: 'card c8' }, h('h2', { text: 'When people take action' }), h('p', { class: 'sub', text: 'Calls, texts, book and request taps by hour of day' }), hrs),
       h('section', { class: 'card c4' }, h('h2', { text: 'Where visitors come from' }), h('p', { class: 'sub', text: 'Direct means no referring site' }), src),
       h('section', { class: 'card c12' }, h('h2', { text: 'Latest actions' }), h('p', { class: 'sub', text: 'Newest first. No names or contact details are ever recorded.' }), recent, h('details', null, h('summary', { text: 'Show the daily numbers as a table' }), tbl))),
     foot);
 
   const draw = () => {
-    lineChart(trend, data.days, [{ name: 'Call taps', short: 'Calls', color: COLORS.call, values: data.series.call }, { name: 'Text taps', short: 'Texts', color: COLORS.text, values: data.series.text }, { name: 'Deposit clicks', short: 'Deposits', color: COLORS.pay, values: data.series.pay }], { label: 'Calls, texts and deposit clicks per day' });
+    lineChart(trend, data.days, [{ name: 'Call taps', short: 'Calls', color: COLORS.call, values: data.series.call }, { name: 'Text taps', short: 'Texts', color: COLORS.text, values: data.series.text }, { name: 'Book taps', short: 'Book taps', color: COLORS.pay, values: data.series.pay }], { label: 'Calls, texts and book taps per day' });
     lineChart(visits, data.days, [{ name: 'Visitors', color: 'var(--neutral)', values: data.series.visitors }], { area: true, height: 200, label: 'Visitors per day' });
     hourChart(hrs, data.hourly);
   };

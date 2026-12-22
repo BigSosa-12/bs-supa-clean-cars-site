@@ -25,9 +25,8 @@ This file ships to the browser: never put secret keys in it.
 | `award.source` | Awarding organisation, once confirmed. |
 
 ## Payments
-Each service's deposit button links to a Stripe-hosted payment link (see `index.html`, `#svc-*`).
-No card data touches this site. A visit to Stripe or a payment does not confirm an appointment;
-appointments are confirmed by the business after a request.
+Each service card's "Book this service" button opens a pre-written text message (`sms:` link) to the business number (see `index.html`, `#svc-*`).
+This site takes no payments and no card data touches it. An appointment is only set when the business confirms it after a request.
 
 ## Photos
 `scripts/optimize-images.py` produces 480/800/1200px WebP files in `public/img/` from the originals.
