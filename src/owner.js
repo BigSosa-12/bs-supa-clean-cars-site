@@ -30,6 +30,7 @@ const sv = (tag, props, ...kids) => mk(true, tag, props, kids.flat());
 const PKG = {
   'svc-standard': 'Standard, car · $150', 'svc-deep': 'Deep Clean, car · $185', 'svc-supa': 'Supa Clean, car · $225',
   'svc-suv-standard': 'Standard, SUV · $175', 'svc-suv-deep': 'Deep Clean, SUV · $225', 'svc-suv-supa': 'Supa Clean, SUV · $250',
+  'svc-quote': 'Free quote', 'svc-general': 'Book now (general)',
 };
 const PLACE = { bar: 'bottom bar', header: 'header', hero: 'top of page', footer: 'footer', page: 'page' };
 const SERVICE = { quote: 'Free quote', standard: 'Standard', deep: 'Deep Clean', supa: 'Supa Clean', 'suv-standard': 'SUV Standard', 'suv-deep': 'SUV Deep Clean', 'suv-supa': 'SUV Supa Clean' };

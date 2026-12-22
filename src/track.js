@@ -29,7 +29,7 @@ if (EP && !skip) {
     const a = e.target.closest && e.target.closest('a');
     if (!a) return;
     const h = a.getAttribute('href') || '';
-    if (a.dataset.book) track('pay', (a.closest('.price-card') || {}).id || 'unknown'); // "Book this service" text-to-book tap (stored as the conversion event)
+    if (a.dataset.book) track('pay', (a.closest('.price-card') || {}).id || 'svc-' + a.dataset.book); // "Book this service" text-to-book tap (stored as the conversion event)
     else if (/^tel:/i.test(h)) track('call', place(a));
     else if (/^sms:/i.test(h)) track('text', place(a));
     else if (/^mailto:/i.test(h)) track('email', place(a));
