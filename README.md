@@ -26,7 +26,7 @@ This file ships to the browser: never put secret keys in it.
 
 ## Payments
 Each service card's "Book this service" button opens a pre-written text message (`sms:` link) to the business number (see `index.html`, `#svc-*`).
-This site takes no payments and no card data touches it. 50% of the service is due when the business and customer agree on the day and time.
+This site takes no payments and no card data touches it. 50% of the package price is due when the customer books.
 
 ## Photos
 `scripts/optimize-images.py` produces 480/800/1200px WebP files in `public/img/` from the originals.
